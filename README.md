@@ -174,8 +174,7 @@ If the notebook is uploaded to GitHub:
 MNIST-Digit-Classification/
 │
 ├── MNIST_Digit_Classification.ipynb
-├── README.md
-└── requirements.txt
+└── README.md
 ```
 
 ## 📦 Requirements
