@@ -1,1 +1,233 @@
-# MNIST-digit-recognition
+# MNIST Digit Classification using Convolutional Neural Network
+
+## 📌 Project Overview
+
+This project implements a **Convolutional Neural Network (CNN)** to recognize handwritten digits from the **MNIST dataset**.
+
+The model is developed and executed using **Google Colab** with **Python, TensorFlow, and Keras**. The project covers the complete machine learning workflow, including data loading, preprocessing, model building, training, evaluation, visualization, and digit prediction.
+
+## 🎯 Objective
+
+The main objective of this project is to build a deep learning model capable of accurately classifying handwritten digits from **0 to 9**.
+
+## 📊 Dataset
+
+The project uses the **MNIST handwritten digit dataset**, which contains:
+
+* **60,000** training images
+* **10,000** testing images
+* Image size: **28 × 28 pixels**
+* **10 classes:** digits 0–9
+* Grayscale images
+
+The dataset is loaded directly using TensorFlow/Keras.
+
+## 🛠️ Technologies Used
+
+* **Python**
+* **Google Colab**
+* **TensorFlow**
+* **Keras**
+* **NumPy**
+* **Matplotlib**
+* **Pandas**
+* **Scikit-learn**
+* **Seaborn**
+
+## 🔄 Project Workflow
+
+The project follows these major steps:
+
+1. **Load MNIST Dataset**
+2. **Explore the Dataset**
+3. **Preprocess the Images**
+4. **Normalize Pixel Values**
+5. **Reshape Images**
+6. **One-Hot Encode Labels**
+7. **Build CNN Model**
+8. **Train the Model**
+9. **Apply Early Stopping**
+10. **Evaluate Model Performance**
+11. **Generate Classification Report**
+12. **Generate Confusion Matrix**
+13. **Visualize Training Performance**
+14. **Predict Handwritten Digits**
+
+## 🧠 CNN Architecture
+
+The model uses a Sequential Convolutional Neural Network consisting of:
+
+* `Conv2D` — extracts important image features
+* `MaxPooling2D` — reduces spatial dimensions
+* `Flatten` — converts feature maps into a one-dimensional vector
+* `Dense` — performs classification
+* `Softmax` — produces probabilities for the 10 digit classes
+
+The input image size is:
+
+```text
+28 × 28 × 1
+```
+
+The output layer contains:
+
+```text
+10 neurons → digits 0 to 9
+```
+
+## ⚙️ Data Preprocessing
+
+The pixel values of the MNIST images originally range from **0 to 255**.
+
+They are normalized to the range **0 to 1**:
+
+```python
+x_train = x_train / 255.0
+x_test = x_test / 255.0
+```
+
+The images are then reshaped to include the grayscale channel:
+
+```text
+(28, 28) → (28, 28, 1)
+```
+
+The labels are converted into one-hot encoded vectors using:
+
+```python
+to_categorical()
+```
+
+## 🏋️ Model Training
+
+The CNN is trained using the Keras `fit()` method.
+
+An **EarlyStopping** callback is used to monitor validation performance and stop training when the model stops improving. This helps reduce unnecessary training and can help prevent overfitting.
+
+## 📈 Model Evaluation
+
+The trained model is evaluated using the MNIST test dataset.
+
+The project evaluates:
+
+* Test Loss
+* Test Accuracy
+* Precision
+* Recall
+* F1-Score
+* Confusion Matrix
+
+The classification report provides detailed performance for each digit class from **0 to 9**.
+
+## 📊 Visualizations
+
+The notebook includes several visualizations to understand model performance.
+
+### Training and Validation Loss
+
+The `loss` and `val_loss` curves show how the model's error changes during training.
+
+### Training and Validation Accuracy
+
+The `accuracy` and `val_accuracy` curves show how the model's classification accuracy changes during training.
+
+### Confusion Matrix
+
+The confusion matrix shows how accurately each digit is classified and which digits are most commonly confused with one another.
+
+## 🔍 Digit Prediction
+
+The project also demonstrates inference on an individual MNIST image.
+
+The trained model predicts the digit by calculating probabilities for all 10 classes and selecting the class with the highest probability.
+
+Example:
+
+```text
+Predicted Digit: 7
+Actual Digit:    7
+```
+
+## 💻 Running the Project
+
+This project was developed using **Google Colab**.
+
+### Option 1 — Google Colab
+
+1. Open the `.ipynb` notebook in Google Colab.
+2. Select **Runtime → Run all**.
+3. Wait for the dataset to download and the model to train.
+4. View the training graphs, evaluation metrics, confusion matrix, and predictions.
+
+### Option 2 — GitHub + Google Colab
+
+If the notebook is uploaded to GitHub:
+
+1. Open the repository.
+2. Open the `.ipynb` file.
+3. Select **Open in Colab**.
+4. Run the notebook cells sequentially.
+
+## 📁 Project Structure
+
+```text
+MNIST-Digit-Classification/
+│
+├── MNIST_Digit_Classification.ipynb
+├── README.md
+└── requirements.txt
+```
+
+## 📦 Requirements
+
+The main libraries required for this project are:
+
+```text
+tensorflow
+numpy
+matplotlib
+pandas
+scikit-learn
+seaborn
+```
+
+Since the project was developed in **Google Colab**, most of these libraries are generally available by default.
+
+## 📌 Results
+
+The CNN achieves **high classification accuracy** on the MNIST test dataset.
+
+The exact test accuracy and loss should be taken from the output generated by:
+
+```python
+model.evaluate(x_test, y_cat_test)
+```
+
+The notebook also provides classification metrics and a confusion matrix for a detailed evaluation of the model.
+
+## 🚀 Future Improvements
+
+Possible improvements include:
+
+* Data augmentation
+* Dropout layers
+* Batch normalization
+* Hyperparameter tuning
+* Deeper CNN architecture
+* Real-time handwritten digit recognition
+* Web-based digit recognition application
+* Deployment using Streamlit or Flask
+
+## 👨‍💻 Author
+
+**Murali Shankar**
+
+CSE – Artificial Intelligence & Machine Learning
+
+## ⭐ Acknowledgement
+
+This project uses the **MNIST handwritten digit dataset** and TensorFlow/Keras for implementing the convolutional neural network.
+
+---
+
+⭐ **If you found this project useful, consider giving the repository a star!**
